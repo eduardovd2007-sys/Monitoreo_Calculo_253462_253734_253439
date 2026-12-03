@@ -1,0 +1,4 @@
+station_code,temperature_c,wind_speed,wind_speed_unit,cardinal_direction,recorded_at
+MER,23.4,14.4,km/h,SO,2026-11-28T16:00:00-06:00
+XAL,24.1,18.0,km/h,SSO,2026-11-28T16:00:00-06:00
+PED,19.8,3.1,m/s,S,2026-11-28T16:00:00-06:00

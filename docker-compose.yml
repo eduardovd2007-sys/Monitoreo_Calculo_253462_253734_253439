@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: monitoreo_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: monitoreo_user
+      POSTGRES_PASSWORD: monitoreo_password_2026
+      POSTGRES_DB: monitoreo_aire
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/seed_data.sql:/docker-entrypoint-initdb.d/02_seed_data.sql:ro
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: monitoreo_backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://monitoreo_user:monitoreo_password_2026@db:5432/monitoreo_aire
+      JWT_SECRET_KEY: clave_super_secreta_cambiar_en_produccion
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: monitoreo_frontend
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: http://localhost:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

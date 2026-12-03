@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #020617;
+    color: #f1f5f9;
+  }
+}
+
+.leaflet-container {
+  background: #0f172a;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border: 1px solid #334155;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-popup-tip {
+  background: #0f172a !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+.audit-panel { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; margin:1rem 0; padding:1rem; background:#0f172a; border:1px solid #334155; border-radius:.75rem; font-size:.875rem; }
+.audit-panel h2 { width:100%; font-size:1.05rem; font-weight:600; }
+.audit-panel form { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; }
+.audit-panel input, .audit-panel select, .audit-panel button { background:#1e293b; color:#f1f5f9; border:1px solid #475569; border-radius:.35rem; padding:.35rem .55rem; color-scheme:dark; }
+.audit-panel button { color:#bae6fd; }
+.audit-panel button:disabled { opacity:.45; }
+.audit-scroll { overflow:auto; width:100%; }
+.audit-scroll table { border-collapse:collapse; width:100%; }
+.audit-scroll td, .audit-scroll th { padding:.45rem; text-align:left; border-bottom:1px solid #334155; }
+
+.zone-vertex { border:2px solid white; border-radius:50%; background:#059669; cursor:grab; }

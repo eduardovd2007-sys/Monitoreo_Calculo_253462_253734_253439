@@ -1,0 +1,32 @@
+# Python / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+*.db
+*.sqlite3
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+
+# Variables de entorno y llaves AWS (NUNCA subir a Git)
+.env
+.env.*
+!.env.example
+*.pem
+*.ppk
+
+# Sistema Operativo / IDE
+.DS_Store
+.vscode/
+.idea/

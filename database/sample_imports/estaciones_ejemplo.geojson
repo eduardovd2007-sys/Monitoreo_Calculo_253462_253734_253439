@@ -1,0 +1,19 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "CUA",
+        "name": "Cuajimalpa Poniente",
+        "description": "Estación importada desde GeoJSON",
+        "location_reference": "Cuajimalpa, CDMX",
+        "elevation_msnm": 2680
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-99.2915, 19.3652, 2680]
+      }
+    }
+  ]
+}
